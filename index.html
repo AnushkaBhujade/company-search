@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company search</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Company search</h1>
+      <p>Find a company by its current name, former name or company number. Small spelling mistakes are fine.</p>
+      <form id="form" role="search">
+        <fieldset id="controls" disabled>
+          <label class="search">Company name or number
+            <input id="query" type="search" autocomplete="off" spellcheck="false" placeholder="Name or company number">
+          </label>
+          <label>State <select id="state"><option value="">All states</option></select></label>
+          <label>Status <select id="status"><option value="">All statuses</option></select></label>
+          <button type="button" id="clear">Clear filters</button>
+        </fieldset>
+      </form>
+      <p class="examples" id="examples">Try:
+        <button type="button" data-example="blue peak chemicals">blue peak</button>
+        <button type="button" data-example="Everline Foods">Everline Foods (old name)</button>
+        <button type="button" data-example="100685">100685 (number)</button>
+      </p>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="notice" class="warn" role="alert" hidden>Your search is very long, so only the first 100 characters are used. Try a shorter part of the name.</p>
+    <div class="bar">
+      <p id="summary" aria-live="polite">Loading companies…</p>
+      <button type="button" id="download" disabled>Download CSV</button>
+    </div>
+    <div id="empty" hidden>
+      <h2>No matching company</h2>
+      <p id="hidden" class="warn"></p>
+      <ul>
+        <li>Try fewer words, or only the most distinctive one.</li>
+        <li>Search by company number if you have it.</li>
+        <li>This list has no LLPs or listed companies.</li>
+      </ul>
+      <button type="button" id="emptyClear">Clear filters</button>
+    </div>
+    <table id="table" hidden>
+      <thead><tr><th scope="col">Company</th><th scope="col">Company number</th><th scope="col">State</th><th scope="col">Status</th><th scope="col">Incorporated</th><th scope="col" class="amount">Paid-up capital</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+    <nav id="pager" aria-label="Result pages" hidden>
+      <button type="button" id="prev">Previous</button> <span id="pageInfo"></span> <button type="button" id="next">Next</button>
+    </nav>
+  </main>
+  <script src="search.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
